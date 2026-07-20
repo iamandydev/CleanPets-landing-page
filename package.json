@@ -1,0 +1,21 @@
+{
+  "name": "clean-pets-landing",
+  "version": "1.0.0",
+  "description": "Landing page para Clean Pets - Servicio profesional de grooming sin estres",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "grooming",
+    "mascotas",
+    "landing-page",
+    "pets"
+  ],
+  "author": "Clean Pets",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

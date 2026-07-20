@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clean Pets - Grooming sin Estrés en Casa</title>
+  <style>
+    :root {
+      --primary: #344945;
+      --accent: #7DAA92;
+      --accent-secondary: #685C54;
+      --background: #E0DCD1;
+      --white: #ffffff;
+      --text: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(1.1);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .animate-fadeInLeft {
+      animation: fadeInLeft 0.8s ease-out forwards;
+    }
+
+    .animate-fadeInRight {
+      animation: fadeInRight 0.8s ease-out forwards;
+    }
+
+    .animate-scaleIn {
+      animation: scaleIn 0.6s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      background: var(--primary);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: slideDown 0.5s ease-out;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--white);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      color: var(--white);
+      text-align: center;
+      padding: 8rem 2rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      animation: zoomIn 1.2s ease-out;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(52,73,69,0.85) 0%, rgba(52,73,69,0.7) 100%);
+      z-index: -1;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      animation: fadeInUp 1s ease-out 0.2s backwards;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 1s ease-out 0.4s backwards;
+    }
+
+    .hero .btn {
+      animation: fadeInUp 1s ease-out 0.6s backwards, pulse 2s ease-in-out infinite 1.6s;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: transparent;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(125, 170, 146, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: var(--primary);
+      position: relative;
+    }
+
+    .section h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    .history {
+      background: var(--background);
+      padding: 4rem 2rem;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .history-text {
+      text-align: left;
+    }
+
+    .history-text h2 {
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .history-text h2::after {
+      margin: 1rem 0 0;
+    }
+
+    .history-text p {
+      font-size: 1.1rem;
+      color: var(--accent-secondary);
+    }
+
+    .history-image {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .history-image:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .mission-vision {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .mv-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .mv-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .mv-card h3 {
+      color: var(--accent-secondary);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .value-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border-bottom: 4px solid transparent;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border-bottom-color: var(--accent);
+    }
+
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      transition: transform 0.4s ease;
+    }
+
+    .value-card:hover .value-icon {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .value-card h3 {
+      color: var(--accent-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--background);
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-img {
+      transform: scale(1.08);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--accent-secondary);
+      transition: color 0.3s ease;
+    }
+
+    .service-card:hover h3 {
+      color: var(--accent);
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--accent-secondary);
+    }
+
+    .contact {
+      background: var(--primary);
+      color: var(--white);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: var(--white);
+    }
+
+    .contact h2::after {
+      background: var(--accent);
+    }
+
+    .contact-info {
+      font-size: 1.2rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.5rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+      display: inline-block;
+    }
+
+    .contact-info p:hover {
+      transform: translateX(5px);
+      color: var(--accent);
+    }
+
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    footer p:last-child {
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .tagline {
+        font-size: 1.2rem;
+      }
+
+      .section h2 {
+        font-size: 2rem;
+      }
+
+      .history-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .history-text h2 {
+        text-align: center;
+      }
+
+      .history-text h2::after {
+        margin: 1rem auto 0;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      nav a {
+        margin-left: 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+
+      const revealOnScroll = () => {
+        reveals.forEach(element => {
+          const windowHeight = window.innerHeight;
+          const elementTop = element.getBoundingClientRect().top;
+          const revealPoint = 100;
+
+          if (elementTop < windowHeight - revealPoint) {
+            element.classList.add('active');
+          }
+        });
+      };
+
+      window.addEventListener('scroll', revealOnScroll);
+      revealOnScroll();
+
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo">Clean Pets</div>
+    <nav>
+      <a href="#about">Nosotros</a>
+      <a href="#services">Servicios</a>
+      <a href="#contact">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="imgs/ben-pitasky-0DrmE8Gv9S0-unsplash.jpg" alt="Mascota feliz" class="hero-bg">
+    <h1>Grooming sin Estrés en Casa</h1>
+    <p class="tagline">Calma y bienestar animal</p>
+    <p>Menos estrés para tu mascota, más comodidad para ti. Llevamos una experiencia de cuidado profesional y tranquila hasta la puerta de tu hogar.</p>
+    <a href="#contact" class="btn">Agenda tu Cita</a>
+  </section>
+
+  <section id="about" class="history">
+    <div class="history-grid section">
+      <div class="history-text reveal">
+        <h2>Nuestra Historia</h2>
+        <p>Clean Pets nacío con una visión clara: transformar el grooming tradicional en una experiencia tranquila, cómoda y confiable. Entendemos que tu mascota es parte de tu familia, y merece ser cuidada con respeto y paciencia. Por eso, llevamos directamente a tu hogar un servicio de estética animal enfocado en el bienestar emocional de cada mascota y la tranquilidad de sus dueños.</p>
+      </div>
+      <img src="imgs/pexels-helenalopes-27177026.jpg" alt="Mascota tranquila" class="history-image reveal">
+    </div>
+
+    <div class="section">
+      <h2 class="reveal">Misión y Visión</h2>
+      <div class="mission-vision">
+        <div class="mv-card reveal delay-1">
+          <h3>Misión</h3>
+          <p>Brindamos servicios de estética animal para dueños que buscan comodidad y confianza, ofreciendo atención personalizada y enfocada en el bienestar animal.</p>
+        </div>
+        <div class="mv-card reveal delay-2">
+          <h3>Visión</h3>
+          <p>Convertirnos en una marca líder en cuidado y estética animal, reconocida por su calidad, confianza y enfoque en el bienestar animal, con proyección a expandirse a un espacio físico integral.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="reveal">Nuestros Valores</h2>
+      <div class="values-grid">
+        <div class="value-card reveal delay-1">
+          <div class="value-icon">🌿</div>
+          <h3>Calma Primero</h3>
+          <p>Priorizamos el bienestar emocional de cada mascota, brindando una experiencia tranquila, respetuosa y libre de estrés.</p>
+        </div>
+        <div class="value-card reveal delay-2">
+          <div class="value-icon">🏠</div>
+          <h3>Comodidad Real</h3>
+          <p>Llevamos un servicio profesional hasta la puerta del hogar, adaptándonos al estilo de vida del cliente.</p>
+        </div>
+        <div class="value-card reveal delay-3">
+          <div class="value-icon">🤝</div>
+          <h3>Confianza Transparente</h3>
+          <p>Construimos relaciones basadas en la honestidad, la comunicación clara y el cuidado responsable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2 class="reveal">Nuestros Servicios</h2>
+    <div class="services-grid">
+      <div class="service-card reveal delay-1">
+        <img src="imgs/pexels-helenalopes-4453156.jpg" alt="Corte de pelo" class="service-img">
+        <div class="service-icon">✂️</div>
+        <h3>Corte de Pelo</h3>
+        <p>Cortes personalizados según la raza y estilo que prefieras para tu mascota.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <img src="imgs/pexels-helenalopes-27176310.jpg" alt="Baño completo" class="service-img">
+        <div class="service-icon">🛁</div>
+        <h3>Baño Completo</h3>
+        <p>Productos premium que cuidan el pelaje y la piel de tu compañero.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <img src="imgs/pexels-goochie-poochie-19145881.jpg" alt="Corte de uñas" class="service-img">
+        <div class="service-icon">💅</div>
+        <h3>Corte de Uñas</h3>
+        <p>Servicio completo para mantener las uñas de tu mascota en perfecto estado.</p>
+      </div>
+      <div class="service-card reveal delay-4">
+        <img src="imgs/pexels-valeriya-14095693.jpg" alt="Limpieza de oídos" class="service-img">
+        <div class="service-icon">👂</div>
+        <h3>Limpieza de Oídos</h3>
+        <p>Cuidados especiales para prevenir infecciones y mantener la higiene auditiva.</p>
+      </div>
+      <div class="service-card reveal delay-5">
+        <img src="imgs/pexels-helenalopes-27177026.jpg" alt="Limpieza dental" class="service-img">
+        <div class="service-icon">🦷</div>
+        <h3>Limpieza Dental</h3>
+        <p>Higiene bucal para una sonrisa sana y aliento fresco.</p>
+      </div>
+      <div class="service-card reveal delay-6">
+        <img src="imgs/ben-pitasky-0DrmE8Gv9S0-unsplash.jpg" alt="Spa y relax" class="service-img">
+        <div class="service-icon">🧴</div>
+        <h3>Spa y Relax</h3>
+        <p>Tratamientos relajantes con masajes y aromaterapia para mascotas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Agenda tu Cita</h2>
+    <div class="contact-info">
+      <p>📍 Servicio a domicilio en tu hogar</p>
+      <p>📞 +57 300 123 4567</p>
+      <p>✉️ contacto@cleanpets.com</p>
+      <p>🕐 Lun - Sáb: 9:00 AM - 7:00 PM</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Clean Pets - Grooming sin Estrés en Casa</p>
+    <p style="margin-top: 0.5rem; opacity: 0.7;">Cuidar con calma, servir con propósito</p>
+  </footer>
+</body>
+</html>
